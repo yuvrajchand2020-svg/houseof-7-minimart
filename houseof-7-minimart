@@ -1,0 +1,355 @@
+house_of_7_mini_mart/
+ ├── index.html
+ ├── shop.html
+ ├── about.html
+ ├── contact.html
+ ├── styles.css
+ ├── script.js
+ └── assets/
+      └── images/
+           └── logo.png  ✅ (your logo)
+House Of 7 Mini Mart — Multi-page E‑commerce Project
+
+This document contains a ready-to-use multi-page static e-commerce site for House of 7 Mini Mart (Option 1). Copy each file into your project folder (or download as separate files). Open index.html in a browser to run the site locally. Images are placeholders — replace with your own.
+
+
+---
+
+Project structure
+
+house-of-7/
+├─ index.html            # Homepage
+├─ shop.html             # Shop / category listing
+├─ product.html          # Product detail (template)
+├─ about.html            # About page
+├─ contact.html          # Contact page
+├─ assets/
+│  ├─ css/style.css      # Shared styles
+│  ├─ js/app.js          # Shared JS (cart, product data, routing helpers)
+│  └─ images/            # Put logo.png and product images here
+└─ README.md
+
+
+---
+
+index.html
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>House of 7 Mini Mart — Home</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <a href="index.html"><img src="assets/images/logo.png" alt="House of 7 Logo" class="logo"></a>
+      <div>
+        <h1>House of 7 Mini Mart</h1>
+        <p class="muted">Dubai International City • WhatsApp: +971507538488</p>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn" href="shop.html">Shop Now</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h2>Your Everyday Essentials — Just Around The Corner</h2>
+        <p>Fresh fruits & vegetables, dairy, snacks, beverages, household items. Fast WhatsApp delivery across Dubai International City.</p>
+        <div class="actions">
+          <a class="btn primary" href="shop.html">Shop Online</a>
+          <a class="btn outline" href="https://wa.me/971507538488?text=Hello%20House%20of%207" target="_blank">Order on WhatsApp</a>
+        </div>
+        <div class="features">
+          <div><strong>Delivery:</strong> Same day within International City</div>
+          <div><strong>Payment:</strong> Cash / Card on delivery</div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="offers-card">
+          <h4>This Week's Specials</h4>
+          <ul>
+            <li>Tomatoes (1kg) — AED 4.50</li>
+            <li>Full Cream Milk (2L) — AED 9.00</li>
+            <li>Chips Snack Pack — Buy 1 Get 1</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories">
+      <h3>Shop by Category</h3>
+      <div class="grid">
+        <a class="card" href="shop.html?cat=produce"><img src="assets/images/produce.jpg" alt="Produce"><h4>Fruits & Vegetables</h4></a>
+        <a class="card" href="shop.html?cat=dairy"><img src="assets/images/dairy.jpg" alt="Dairy"><h4>Dairy & Frozen</h4></a>
+        <a class="card" href="shop.html?cat=snacks"><img src="assets/images/snacks.jpg" alt="Snacks"><h4>Snacks & Beverages</h4></a>
+        <a class="card" href="shop.html?cat=home"><img src="assets/images/household.jpg" alt="Household"><h4>Household & Personal Care</h4></a>
+      </div>
+    </section>
+
+    <section class="popular">
+      <h3>Popular Items</h3>
+      <div id="popularGrid" class="grid"></div>
+    </section>
+
+    <section id="about-home" class="about">
+      <h3>About House of 7 Mini Mart</h3>
+      <p>Welcome to <strong>House of 7 Mini Mart</strong>, your trusted neighborhood grocery store in Dubai International City. We provide a wide range of daily essentials — fresh produces, dairy & frozen goods, snacks, beverages, household items and more. Fast WhatsApp delivery available.</p>
+      <a href="about.html" class="btn">Learn more</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© House of 7 Mini Mart • Dubai International City</div>
+      <div>WhatsApp: +971507538488</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+
+
+---
+
+shop.html
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shop — House of 7 Mini Mart</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header"> ... same header markup ... </header>
+
+  <main class="container">
+    <h2>Shop</h2>
+    <div class="filters">
+      <label>Category
+        <select id="filterCat">
+          <option value="all">All</option>
+          <option value="produce">Fruits & Vegetables</option>
+          <option value="dairy">Dairy & Frozen</option>
+          <option value="snacks">Snacks & Beverages</option>
+          <option value="home">Household</option>
+        </select>
+      </label>
+      <label>Search <input id="searchInput" placeholder="Search products"></label>
+    </div>
+
+    <div id="productGrid" class="grid"></div>
+  </main>
+
+  <footer class="site-footer"> ... </footer>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+
+> Note: In shop.html the header/footer can be copied from index.html or built via server-side includes when you host on a platform that supports them.
+
+
+
+
+---
+
+product.html (template)
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product — House of 7</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header"> ... </header>
+  <main class="container">
+    <div class="product-detail">
+      <img id="pd-img" src="assets/images/sample.jpg" alt="">
+      <div class="pd-info">
+        <h2 id="pd-name">Product Name</h2>
+        <div id="pd-price" class="price">AED 0.00</div>
+        <p id="pd-desc">Product description goes here.</p>
+        <div class="pd-actions">
+          <button id="buyWhats">Order on WhatsApp</button>
+          <button id="addToCart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+
+
+---
+
+about.html
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — House of 7 Mini Mart</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header"> ... </header>
+  <main class="container">
+    <h2>About Us</h2>
+    <p>Welcome to House of 7 Mini Mart, your trusted neighborhood grocery store in Dubai International City, UAE. We provide a wide range of daily essentials, ensuring freshness, quality, and convenience for every customer.</p>
+    <ul>
+      <li>Fresh fruits and vegetables</li>
+      <li>Dairy and frozen products</li>
+      <li>Snacks & beverages</li>
+      <li>Household & personal care</li>
+      <li>Frozen meat, seafood & spices</li>
+    </ul>
+  </main>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+
+
+---
+
+contact.html
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — House of 7 Mini Mart</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header"> ... </header>
+  <main class="container">
+    <h2>Contact & Location</h2>
+    <p><strong>Address:</strong> Dubai International City, UAE</p>
+    <p><strong>WhatsApp:</strong> <a href="https://wa.me/971507538488">+971507538488</a></p>
+    <p><strong>Opening Hours:</strong> 8:00 AM — 11:00 PM</p>
+  </main>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+
+
+---
+
+assets/css/style.css
+
+:root{--green:#2e7d5a;--cream:#f5efd9;--muted:#6b6b6b}
+*{box-sizing:border-box}
+body{font-family:Inter, system-ui, Arial;background:var(--cream);margin:0;color:#122}
+.container{max-width:1100px;margin:24px auto;padding:0 16px}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:72px;height:72px;object-fit:contain}
+.main-nav a{margin-left:12px;text-decoration:none;color:var(--green)}
+.hero{display:flex;gap:20px;align-items:flex-start}
+.hero-left{flex:1}
+.hero-right{width:320px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:#fff;border-radius:10px;padding:10px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,0.06);text-decoration:none;color:inherit}
+.btn{display:inline-block;padding:10px 14px;border-radius:8px;background:var(--green);color:#fff;text-decoration:none}
+.btn.outline{background:transparent;border:2px solid var(--green);color:var(--green)}
+.about{background:#fff;padding:16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+.site-footer{background:transparent;padding:18px 0}
+
+
+---
+
+assets/js/app.js
+
+// Shared product data and cart logic for static multi-page site
+const PRODUCTS = [
+  {id:1,name:'Tomatoes (1kg)',price:4.5,cat:'produce',img:'assets/images/tomatoes.jpg',desc:'Fresh red tomatoes, perfect for salads.'},
+  {id:2,name:'Full Cream Milk (2L)',price:9.0,cat:'dairy',img:'assets/images/milk.jpg',desc:'Full cream milk, fresh & nutritious.'},
+  {id:3,name:'Potato Chips (Pack)',price:6.5,cat:'snacks',img:'assets/images/chips.jpg',desc:'Crispy and tasty snack pack.'},
+  {id:4,name:'Orange Juice (1L)',price:7.0,cat:'snacks',img:'assets/images/oj.jpg',desc:'Freshly squeezed style orange juice.'},
+  {id:5,name:'Frozen Chicken (1kg)',price:18.0,cat:'dairy',img:'assets/images/chicken.jpg',desc:'Clean, frozen chicken pack.'}
+];
+
+// Simple cart stored in localStorage
+let CART = JSON.parse(localStorage.getItem('h7_cart')||'[]');
+
+function saveCart(){localStorage.setItem('h7_cart',JSON.stringify(CART));}
+function addToCart(productId){
+  const p = PRODUCTS.find(x=>x.id===productId); if(!p) return;
+  const found = CART.find(i=>i.id===productId);
+  if(found) found.qty++;
+  else CART.push({...p,qty:1});
+  saveCart(); alert('Added to cart');
+}
+
+function generateWhatsAppOrder(){
+  if(CART.length===0){alert('Cart is empty'); return}
+  let msg = encodeURIComponent('Hello House of 7, I would like to place an order:
+');
+  let total=0;
+  CART.forEach(i=>{ msg += encodeURIComponent(`${i.qty} x ${i.name} - AED ${ (i.price*i.qty).toFixed(2) }
+`); total += i.price * i.qty });
+  msg += encodeURIComponent(`Total: AED ${total.toFixed(2)}`);
+  const wa = `https://wa.me/971507538488?text=${msg}`;
+  window.open(wa,'_blank');
+}
+
+// Functions for pages to render products
+function renderGrid(containerId, filterCat, search){
+  const container = document.getElementById(containerId); if(!container) return;
+  container.innerHTML='';
+  const items = PRODUCTS.filter(p=> (filterCat==='all' || !filterCat) ? true : p.cat===filterCat )
+    .filter(p=> !search ? true : p.name.toLowerCase().includes(search.toLowerCase()));
+  items.forEach(p=>{
+    const el = document.createElement('div'); el.className='card';
+    el.innerHTML = `<img src="${p.img}" alt="${p.name}" style="width:100%;height:140px;object-fit:cover;border-radius:8px"><h4>${p.name}</h4><div class="price">AED ${p.price.toFixed(2)}</div><div style="margin-top:8px"><a class="btn" href="product.html?id=${p.id}">View</a> <button class="btn outline" onclick="addToCart(${p.id})">Add</button></div>`;
+    container.appendChild(el);
+  });
+}
+
+// On shop page
+if(location.pathname.endsWith('shop.html')){
+  const urlParams = new URLSearchParams(location.search);
+  const cat = urlParams.get('cat') || 'all';
+  renderGrid('productGrid', cat);
+  const filterEl = document.getElementById('filterCat'); if(filterEl){filterEl.value = cat; filterEl.addEventListener('change', ()=>{ renderGrid('productGrid', filterEl.value) }); }
+  const searchEl = document.getElementById('searchInput'); if(searchEl){ searchEl.addEventListener('input', ()=>{ renderGrid('productGrid', filterEl.value, searchEl.value) }) }
+}
+
+// On index page, render popular items
+if(location.pathname.endsWith('index.html') || location.pathname === '/' ){
+  document.addEventListener('DOMContentLoaded', ()=>{
+    renderGrid('popularGrid');
+  });
+}
+
+// On product page
+if(location.pathname.endsWith('product.html')){
+  const urlParams = new URLSearchParams(location.search);
+  const id = parseInt(urlParams.get('id'));
+  const p = PRODUCTS.find(x=>x.id===id) || PRODUCTS[0];
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const img = document.getElementById('pd-img'); if(img) img.src = p.img;
+    const name = document.getElementById('pd-name'); if(name) name.textContent = p.name;
+    const price = document.getElementById('pd-price'); if(price) price.textContent = `AED ${p.price.toFixed(2)}`;
+    const desc = document.getElementById('pd-desc'); if(desc) desc.textContent = p.desc;
+    const buyBtn = document.getElementById('buyWhats'); if(buyBtn) buyBtn.addEventListener('click', ()=>{ CART.push({...p,qty:1}); saveCart(); generateWhatsAppOrder(); });
+    const addBtn = document.getElementById('addToCart'); if(addBtn) addBtn.addEventListener('click', ()=>{ addToCart(p.id); });
+  
+
